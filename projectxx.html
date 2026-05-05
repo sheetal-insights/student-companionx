@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Burnout Companion</title>
+
+<style>
+:root {
+    --bg: #eef2f7;
+    --card: #ffffff;
+    --text: #333;
+    --primary: #4facfe;
+}
+
+body {
+    margin: 0;
+    font-family: Arial;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* LOGIN */
+#loginPage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(#4facfe, #00c6ff);
+}
+
+.login-box {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.login-box input {
+    display: block;
+    margin: 10px auto;
+    padding: 10px;
+}
+
+/* APP */
+#app { display: none; }
+
+.container { display: flex; }
+
+/* SIDEBAR */
+.sidebar {
+    width: 230px;
+    background: linear-gradient(#4facfe, #00c6ff);
+    padding: 20px;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.sidebar h2 { color: white; }
+
+.sidebar button {
+    display: block;
+    width: 100%;
+    margin: 8px 0;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* CONTENT */
+.content {
+    flex: 1;
+    padding: 20px;
+}
+
+.card {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* SECTIONS */
+.section { display: none; }
+.active { display: block; }
+
+/* DARK MODE */
+.dark {
+    --bg: #1e1e2f;
+    --card: #2b2b40;
+    --text: #fff;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage">
+    <div class="login-box">
+        <h2>🎓 Student Login</h2>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <p id="error" style="color:red;"></p>
+    </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+<div class="container">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>🌿 Menu</h2>
+
+    <button onclick="showSection('home')">🏠 Home</button>
+    <button onclick="showSection('stress')">🧠 Stress</button>
+    <button onclick="showSection('tasks')">📋 Tasks</button>
+    <button onclick="showSection('deadlines')">📅 Deadlines</button>
+    <button onclick="showSection('focus')">⏳ Focus</button>
+    <button onclick="showSection('calendar')">📆 Calendar</button>
+
+    <h3>🇯🇵 Relax</h3>
+    <button onclick="showSection('zazen')">🧘 Zazen</button>
+    <button onclick="showSection('forest')">🌳 Shinrin-Yoku</button>
+    <button onclick="showSection('kaizen')">📈 Kaizen</button>
+
+    <button onclick="toggleMode()">🌙 Toggle Mode</button>
+    <button onclick="logout()">🚪 Logout</button>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+<!-- HOME -->
+<div id="home" class="section active card">
+    <h1>🎓 Student Burnout Companion</h1>
+    <p>Manage stress, tasks, deadlines and focus efficiently.</p>
+</div>
+
+<!-- STRESS -->
+<div id="stress" class="section card">
+    <h2>Stress Meter</h2>
+    <input type="range" min="0" max="100" id="stressRange">
+    <p id="stressValue">Stress: 0</p>
+
+    <h3>Suggested Tip</h3>
+    <p id="stressTip">Move slider to get advice</p>
+</div>
+
+<!-- TASKS -->
+<div id="tasks" class="section card">
+    <h2>Tasks</h2>
+    <input type="text" id="taskInput">
+    <button onclick="addTask()">Add</button>
+    <ul id="taskList"></ul>
+</div>
+
+<!-- DEADLINES -->
+<div id="deadlines" class="section card">
+    <h2>Deadlines</h2>
+    <input type="date" id="deadlineDate">
+    <button onclick="addDeadline()">Add</button>
+    <ul id="deadlineList"></ul>
+</div>
+
+<!-- FOCUS -->
+<div id="focus" class="section card">
+    <h2>Focus Timer</h2>
+    <h1 id="timer">25:00</h1>
+    <button onclick="startTimer()">Start</button>
+    <button onclick="resetTimer()">Reset</button>
+</div>
+
+<!-- CALENDAR -->
+<div id="calendar" class="section card">
+    <h2>Calendar</h2>
+    <input type="date">
+</div>
+
+<!-- JAPANESE TECHNIQUES -->
+<div id="zazen" class="section card">
+    <h2>Zazen Meditation</h2>
+    <p>Sit quietly and focus on breathing to calm your mind.</p>
+</div>
+
+<div id="forest" class="section card">
+    <h2>Shinrin-Yoku</h2>
+    <p>Spend time in nature to reduce stress and improve mood.</p>
+</div>
+
+<div id="kaizen" class="section card">
+    <h2>Kaizen</h2>
+    <p>Focus on small daily improvements instead of big changes.</p>
+</div>
+
+</div>
+</div>
+</div>
+
+<script>
+
+/* LOGIN */
+function login() {
+    let user = username.value;
+    let pass = password.value;
+
+    if(user === "admin" && pass === "1234") {
+        loginPage.style.display = "none";
+        app.style.display = "block";
+    } else {
+        error.innerText = "Invalid Credentials!";
+    }
+}
+
+/* LOGOUT */
+function logout(){ location.reload(); }
+
+/* NAVIGATION */
+function showSection(id) {
+    document.querySelectorAll(".section").forEach(sec => {
+        sec.classList.remove("active");
+    });
+    document.getElementById(id).classList.add("active");
+}
+
+/* DARK MODE */
+function toggleMode() {
+    document.body.classList.toggle("dark");
+}
+
+/* STRESS + SMART TIPS */
+stressRange.oninput = function() {
+    let val = this.value;
+    stressValue.innerText = "Stress: " + val;
+
+    if(val <= 30){
+        stressTip.innerText = "😊 Low stress: Keep your routine balanced.";
+    }
+    else if(val <= 70){
+        stressTip.innerText = "⚠ Medium stress: Take breaks & try breathing.";
+    }
+    else{
+        stressTip.innerText = "🚨 High stress: Try Zazen or go for Shinrin-Yoku.";
+    }
+};
+
+/* TASKS */
+function addTask() {
+    if(taskInput.value === "") return;
+
+    let li = document.createElement("li");
+    li.innerText = taskInput.value;
+    taskList.appendChild(li);
+
+    taskInput.value = "";
+}
+
+/* DEADLINES */
+function addDeadline() {
+    if(deadlineDate.value === "") return;
+
+    let li = document.createElement("li");
+    li.innerText = deadlineDate.value;
+    deadlineList.appendChild(li);
+}
+
+/* TIMER */
+let time = 1500;
+let interval;
+
+function startTimer() {
+    clearInterval(interval);
+    interval = setInterval(() => {
+        let min = Math.floor(time / 60);
+        let sec = time % 60;
+
+        timer.innerText = `${min}:${sec < 10 ? '0' : ''}${sec}`;
+        time--;
+
+        if(time < 0) clearInterval(interval);
+    }, 1000);
+}
+
+function resetTimer() {
+    clearInterval(interval);
+    time = 1500;
+    timer.innerText = "25:00";
+}
+
+</script>
+
+</body>
+</html>
